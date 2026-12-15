@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: podpulse
-          image: 887762371865.dkr.ecr.us-east-1.amazonaws.com/kavi-private-app:0.1.0
+          image: 887762371865.dkr.ecr.us-east-1.amazonaws.com/kavi-private-app:v0.1.3
           imagePullPolicy: IfNotPresent
           env:
             - name: PORT
