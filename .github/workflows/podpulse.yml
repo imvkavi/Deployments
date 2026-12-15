@@ -71,4 +71,4 @@ jobs:
         run: |
           kubectl apply -f PodPulse/kubernetes/deploy.yml
           kubectl apply -f PodPulse/kubernetes/svc.yml
-          kubectl rollout status deployment/ad-service --timeout=5m
+          kubectl rollout status deployment/podpulse --timeout=5m
