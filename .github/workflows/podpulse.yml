@@ -49,6 +49,7 @@ jobs:
 
   EKS_deployment:
     runs-on: ubuntu-latest
+    needs: update_deployment
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
