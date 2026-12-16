@@ -11,6 +11,10 @@ on:
         description: Name of the cluster to be used
         required: true
         type: string
+      namespace:
+        description: Namespace to be used
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -69,6 +73,7 @@ jobs:
 
       - name: Deploy to EKS cluster
         run: |
-          kubectl apply -f PodPulse/kubernetes/deploy.yml
-          kubectl apply -f PodPulse/kubernetes/svc.yml
+          kubectl apply -f PodPulse/kubernetes/deploy.yml -n ${{ inputs.namespace }}
+          kubectl apply -f PodPulse/kubernetes/svc.yml -n ${{ inputs.namespace }}
+          kubectl apply -f PodPulse/kubernetes/ingress.yml -n ${{ inputs.namespace }}
           kubectl rollout status deployment/podpulse --timeout=5m
