@@ -1,20 +1,20 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: podpulse
+  name: podwatch
   annotations:
     alb.ingress.kubernetes.io/scheme: internet-facing
     alb.ingress.kubernetes.io/target-type: ip
 spec:
   ingressClassName: alb
   rules:
-    - host: www.podpulse.com
+    - host: www.podwatch.com
       http:
         paths:
           - path: "/"
             pathType: Prefix
             backend:
               service:
-                name: podpulse
+                name: podwatch
                 port:
                   number: 80
