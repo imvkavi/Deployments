@@ -13,19 +13,14 @@ spec:
         app: podwatch
     spec:
       containers:
-<<<<<<< HEAD:PodWatch/kubernetes/deploy.yml
         - name: podwatch
           image: 887762371865.dkr.ecr.us-east-1.amazonaws.com/kavi-private-app:v0.1.4
-=======
-        - name: podpulse
-          image: 887762371865.dkr.ecr.us-east-1.amazonaws.com/kavi-private-app:v0.1.4
->>>>>>> origin/main:PodPulse/kubernetes/deploy.yml
           imagePullPolicy: IfNotPresent
           env:
             - name: PORT
               value: "3000"
             - name: NODE_ENV
-              value: production
+              value: qa
           ports:
             - containerPort: 3000
           resources:
