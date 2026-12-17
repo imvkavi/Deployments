@@ -76,4 +76,4 @@ jobs:
           kubectl apply -f PodWatch/kubernetes/deploy.yml -n ${{ inputs.namespace }}
           kubectl apply -f PodWatch/kubernetes/svc.yml -n ${{ inputs.namespace }}
           kubectl apply -f PodWatch/kubernetes/ingress.yml -n ${{ inputs.namespace }}
-          kubectl rollout status deployment/podwatch --n ${{ inputs.namespace }} --timeout=5m
+          kubectl rollout status deployment/podwatch -n ${{ inputs.namespace }} --timeout=5m
