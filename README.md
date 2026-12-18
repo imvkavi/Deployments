@@ -12,6 +12,10 @@ and then configure IAM access entry (from EKS cluster --> access)
 2. add clusteradmin policy
 3. create access entry
 
+# Addons
+  Podidentity agent
+  Metrics server 
+
 # ArgoCD installation
 
 1. create argocd capabality from aws console
@@ -44,3 +48,4 @@ and then configure IAM access entry (from EKS cluster --> access)
 
 8. # must check RBAC permissions
    add cluster admin policy for argocd assumed role (from cluster --> access)
+   
