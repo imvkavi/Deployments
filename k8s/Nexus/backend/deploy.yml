@@ -28,8 +28,8 @@ spec:
               value: 0837d948c058a81117c1ec38bc1c0f2c3baaa3dd267d83564fe758e802502789
             - name: DEBUG
               value: "false"
-            - name: CORS_ORIGINS
-              value: "https://your-domain.example"
+            # - name: CORS_ORIGINS
+            #   value: "https://your-domain.example"
           ports:
             - containerPort: 8000
           resources:
