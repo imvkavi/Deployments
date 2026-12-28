@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nexus-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nexus-backend
+  template:
+    metadata:
+      labels:
+        app: nexus-backend
+    spec:
+      containers:
+        - name: nexus-backend
+          image: 887762371865.dkr.ecr.us-east-1.amazonaws.com/nexus/backend:v0.0.1
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: DATABASE_URL
+              value: sqlite:///./data/portal.db
+            # - name: SECRET_KEY
+            #   valueFrom:
+            #     secretKeyRef:
+            #       name: nexus-secrets
+            #       key: secret-key
+            - name: SECRET_KEY
+              value: 0837d948c058a81117c1ec38bc1c0f2c3baaa3dd267d83564fe758e802502789
+            - name: DEBUG
+              value: "false"
+            - name: CORS_ORIGINS
+              value: "https://your-domain.example"
+          ports:
+            - containerPort: 8000
+          resources:
+            requests:
+              memory: 500Mi
+              cpu: 100m
+            limits:
+              memory: 1Gi
+              cpu: 500m
