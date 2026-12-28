@@ -22,6 +22,8 @@ permissions:
 
 jobs:
   update_deployment:
+    environment:
+      name: production
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
