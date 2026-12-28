@@ -38,14 +38,14 @@ jobs:
             exit 1
           fi
 
-          sed -i -E "s|^([[:space:]]*image:[[:space:]]*).*|\\1${IMAGE}|" PodWatch/kubernetes/deploy.yml
-          grep -F "image: $IMAGE" PodWatch/kubernetes/deploy.yml
+          sed -i -E "s|^([[:space:]]*image:[[:space:]]*).*|\\1${IMAGE}|" k8s/PodWatch/deploy.yml
+          grep -F "image: $IMAGE" k8s/PodWatch/deploy.yml
 
       - name: Commit and push deployment change
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add PodWatch/kubernetes/deploy.yml
+          git add k8s/PodWatch/deploy.yml
           if git diff --cached --quiet; then
             echo "Deployment manifest already contains the requested image"
             exit 0
@@ -75,8 +75,8 @@ jobs:
 
       - name: Deploy to EKS cluster
         run: |
-          kubectl apply -f PodWatch/kubernetes/deploy.yml -n ${{ inputs.namespace }}
-          kubectl apply -f PodWatch/kubernetes/svc.yml -n ${{ inputs.namespace }}
-          kubectl apply -f PodWatch/kubernetes/ingress.yml -n ${{ inputs.namespace }}
-          kubectl apply -f PodWatch/kubernetes/hpa.yml -n ${{ inputs.namespace }}
+          kubectl apply -f k8s/PodWatch/deploy.yml -n ${{ inputs.namespace }}
+          kubectl apply -f k8s/PodWatch/svc.yml -n ${{ inputs.namespace }}
+          kubectl apply -f k8s/PodWatch/ingress.yml -n ${{ inputs.namespace }}
+          kubectl apply -f k8s/PodWatch/hpa.yml -n ${{ inputs.namespace }}
           kubectl rollout status deployment/podwatch -n ${{ inputs.namespace }} --timeout=5m
