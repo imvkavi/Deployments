@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: nexus-postgresql
+  namespace: nexus
+  labels:
+    app: nexus-postgresql
+
+spec:
+  serviceName: nexus-postgresql
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nexus-postgresql
+  template:
+    metadata:
+      labels:
+        app: nexus-postgresql
+    spec:
+      containers:
+        - name: nexus-postgresql
+          image: postgres:13.3
+          ports:
+            - containerPort: 5432
+              name: postgresql
+          env:
+            - name: POSTGRES_DB
+              value: nexusdb
+            - name: POSTGRES_USER
+              value: nexususer
+            - name: POSTGRES_PASSWORD
+              value: C5FlcYyKnmLgDh27M9x7F9ltwwWf7SR5zSjz8F1RuDA=
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
+          volumeMounts:
+            - name: nexus-postgresql-storage
+              mountPath: /var/lib/postgresql/data
+
+          resources:
+            requests:
+              memory: 256Mi
+              cpu: 100m
+            limits:
+              memory: 1Gi
+              cpu: 500m
+
+  volumeClaimTemplates:
+    - metadata:
+        name: nexus-postgresql-storage
+      spec:
+        accessModes: [ "ReadWriteOnce" ]
+        storageClassName: gp2
+        resources:
+          requests:
+            storage: 10Gi
