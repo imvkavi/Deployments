@@ -18,7 +18,7 @@ spec:
           imagePullPolicy: IfNotPresent
           env:
             - name: DATABASE_URL
-              value: sqlite:///./data/portal.db
+              value: postgresql://nexususer:C5FlcYyKnmLgDh27M9x7F9ltwwWf7SR5zSjz8F1RuDA=@nexus-postgresql:5432/nexusdb
             # - name: SECRET_KEY
             #   valueFrom:
             #     secretKeyRef:
