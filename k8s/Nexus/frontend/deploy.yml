@@ -2,6 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: nexus-frontend
+  namespace: nexus
 spec:
   replicas: 1
   selector:
@@ -21,7 +22,7 @@ spec:
             - containerPort: 80
           resources:
             requests:
-              memory: 500Mi
+              memory: 250Mi
               cpu: 100m
             limits:
               memory: 1Gi
