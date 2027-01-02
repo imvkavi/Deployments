@@ -1,0 +1,21 @@
+metadata:
+  name: nexus-backend
+  namespace: nexus
+
+spec:
+  replicas: 1
+  app: nexus-backend
+
+containers:
+  name: nexus-backend
+  image: 887762371865.dkr.ecr.us-east-1.amazonaws.com/nexus/backend:v0.0.1
+  port: 8000
+  requests:
+    memory: 200Mi
+    cpu: 100m
+  limits:
+    memory: 500Mi
+    cpu: 500m
+env:
+  db_url: postgresql://nexususer:C5FlcYyKnmLgDh27M9x7F9ltwwWf7SR5zSjz8F1RuDA=@nexus-postgresql:5432/nexusdb
+  secret: 0837d948c058a81117c1ec38bc1c0f2c3baaa3dd267d83564fe758e802502789

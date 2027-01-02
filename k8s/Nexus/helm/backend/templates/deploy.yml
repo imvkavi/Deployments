@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.metadata.name }}
+  namespace: {{ .Values.metadata.namespace }}
+spec:
+  replicas: {{ .Values.spec.replicas }}
+  selector:
+    matchLabels:
+      app: {{ .Values.spec.app }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.spec.app }}
+    spec:
+      containers:
+        - name: {{ .Values.containers.name }}
+          image: {{ .Values.containers.image }}
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: DATABASE_URL
+              value: {{ .Values.env.db_url }}
+            # - name: SECRET_KEY
+            #   valueFrom:
+            #     secretKeyRef:
+            #       name: nexus-secrets
+            #       key: secret-key
+            - name: SECRET_KEY
+              value: {{ .Values.env.secret }}
+            - name: DEBUG
+              value: "false"
+            # - name: CORS_ORIGINS
+            #   value: "https://your-domain.example"
+          ports:
+            - containerPort: {{ .Values.containers.port }}
+          resources:
+            requests:
+              memory: {{ .Values.containers.requests.memory }}
+              cpu: {{ .Values.containers.requests.cpu }}
+            limits:
+              memory: {{ .Values.containers.limits.memory }}
+              cpu: {{ .Values.containers.limits.cpu }}
