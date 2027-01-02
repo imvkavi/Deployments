@@ -3,7 +3,7 @@ metadata:
   namespace: nexus
 
 spec:
-  replicas: 2
+  replicas: 1
   app: nexus-frontend
 
 containers:
