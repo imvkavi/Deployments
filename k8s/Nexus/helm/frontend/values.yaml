@@ -8,7 +8,7 @@ spec:
 
 containers:
   name: nexus-frontend
-  image: 887762371865.dkr.ecr.us-east-1.amazonaws.com/nexus/frontend:v0.0.2
+  image: 887762371865.dkr.ecr.us-east-1.amazonaws.com/nexus/frontend:fe.v0.0.2
   port: 80
   requests:
     memory: 200Mi
