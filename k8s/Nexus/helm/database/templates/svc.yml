@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.metadata.name }}
+  namespace: {{ .Values.metadata.namespace }}
+  labels:
+    app: {{ .Values.spec.app }}
+spec:
+  ports:
+    - port: 5432
+      targetPort: {{ .Values.containers.port }}
+  type: ClusterIP
+  selector:
+    app: {{ .Values.spec.app }}  

@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ .Values.metadata.name }}
+  namespace: {{ .Values.metadata.namespace }}
+  labels:
+    app: {{ .Values.spec.app }}
+
+spec:
+  serviceName: {{ .Values.spec.serviceName }}
+  replicas: {{ .Values.spec.replicas }}
+  selector:
+    matchLabels:
+      app: {{ .Values.spec.app }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.spec.app }}
+    spec:
+      containers:
+        - name: {{ .Values.containers.name }}
+          image: {{ .Values.containers.image }}
+          ports:
+            - containerPort: {{ .Values.containers.port }}
+              name: postgresql
+          env:
+            - name: POSTGRES_DB
+              value: nexusdb
+            - name: POSTGRES_USER
+              value: nexususer
+            - name: POSTGRES_PASSWORD
+              value: C5FlcYyKnmLgDh27M9x7F9ltwwWf7SR5zSjz8F1RuDA=
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
+          volumeMounts:
+            - name: nexus-postgresql-storage
+              mountPath: /var/lib/postgresql/data
+
+          resources:
+            requests:
+              memory: {{ .Values.containers.requests.memory }}
+              cpu: {{ .Values.containers.requests.cpu }}
+            limits:
+              memory: {{ .Values.containers.limits.memory }}
+              cpu: {{ .Values.containers.limits.cpu }}
+
+  volumeClaimTemplates:
+    - metadata:
+        name: nexus-postgresql-storage
+      spec:
+        accessModes: [ "ReadWriteOnce" ]
+        storageClassName: gp2
+        resources:
+          requests:
+            storage: {{ .Values.volumes.storage }}

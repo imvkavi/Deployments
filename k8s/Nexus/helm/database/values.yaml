@@ -1,0 +1,22 @@
+metadata:
+  name: nexus-postgresql
+  namespace: nexus
+
+spec:
+  replicas: 1
+  app: nexus-postgresql
+  serviceName: nexus-postgresql
+
+containers:
+  name: nexus-postgresql
+  image: postgres:13.3
+  port: 5432
+  requests:
+    memory: 200Mi
+    cpu: 100m
+  limits:
+    memory: 500Mi
+    cpu: 500m
+
+volumes:
+  storage: 10Gi
